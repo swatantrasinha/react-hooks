@@ -12,7 +12,9 @@ const Header = () => {
                 <ul className="my-header">
                     <li> <Link to="/"> Home  </Link> </li>
                     
-                    <li> <Link to="/useState"> Use-State </Link> </li>
+                    <li> <Link to="/useState1"> Use-State 1</Link> </li>
+
+                    <li> <Link to="/useState2"> Use-State 2</Link> </li>
 
                     <li>
                       <div className="subNav-label-and-options"

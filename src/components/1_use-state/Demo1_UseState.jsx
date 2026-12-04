@@ -1,6 +1,6 @@
 import  {useState} from 'react'
 
-const Demo_UseState = () => {
+const Demo1_UseState = () => {
 
   const calculateCounter2 = () => {
     console.log('inside calculateCouunt');
@@ -47,4 +47,4 @@ const Demo_UseState = () => {
   )
 }
 
-export default Demo_UseState;
+export default Demo1_UseState;

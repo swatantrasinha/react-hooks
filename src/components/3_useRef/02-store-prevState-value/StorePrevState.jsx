@@ -5,8 +5,13 @@ const StorePrevState = () => {
   const prevUserName = useRef('')
 
   useEffect( () => {
+    console.log("inside useEffect - username is : ", username);
+    console.log("inside useEffect - before update prevUserName is : ", prevUserName?.current);
     prevUserName.current=username;
+    console.log("inside useEffect - after update prevUserName is : ", prevUserName?.current);
   }, [username])
+  console.log('username - ', username);
+  console.log('prevUserName - ', prevUserName?.current);
   
 
   return (

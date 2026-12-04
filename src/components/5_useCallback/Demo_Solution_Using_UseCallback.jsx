@@ -6,8 +6,10 @@ export const Demo_Solution_Using_UseCallback = () => {
     const [dark, setDark] = useState(false)
 
   const getArrayItems =  useCallback(
-    () => { return [ number, number + 1, number+2 ]}
-    ,[number])
+    () => { 
+      console.log('getArrayItems !!!!')
+      return [ number, number + 1, number+2 ]
+    },[number])
     
   const theme= {
     backgroundColor: dark? '#333' :  '#FFF',
@@ -16,7 +18,7 @@ export const Demo_Solution_Using_UseCallback = () => {
 
   return (
     <div style={theme}>
-        <h1> Demo_Need_For_UseCallback </h1>
+        <h1> Demo_Solution_Using_UseCallback </h1>
         <input type="number" value={number} onChange={e => setNumber(parseInt(e.target.value))} />
         <button onClick={() => setDark(prevDark => !prevDark)}> Toggle Theme</button>
         <ListOfNumbers getNumArrayFunc={getArrayItems} />

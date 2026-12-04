@@ -2,7 +2,8 @@ import { useRoutes, Link, Routes, Route } from 'react-router-dom';
 import Home from '../home/Home.jsx';
 // import About from '../about/About.jsx';
 import About from '../../dummy-components/About.jsx';
-import Demo_UseState from '../../1_use-state/Demo_UseState.jsx';
+import Demo1_UseState from '../../1_use-state/Demo1_UseState.jsx';
+import Demo2_UseState from '../../1_use-state/Demo2_UseState.jsx';
 import Demo_UseMemo_Problem from '../../2_use-Memo/Demo_UseMemo_Problem.jsx';
 import Header from '../header/Header.jsx';
 import {StyledLayout} from './Layout.style.js';
@@ -30,8 +31,12 @@ import Dashboard from '../../dummy-components/Dashboard.jsx';
           element: <About />
         },
         {
-            path: '/useState',
-            element: <Demo_UseState />
+            path: '/useState1',
+            element: <Demo1_UseState />
+        },
+        {
+            path: '/useState2',
+            element: <Demo2_UseState />
         },
         {
             path: '/useMemo',
@@ -59,7 +64,8 @@ import Dashboard from '../../dummy-components/Dashboard.jsx';
               <ul>
                 <li> <Link to="/">Home</Link></li>
                 <li> <Link to="/books">BookList</Link></li>
-                <li> <Link to="/useState">UseState</Link></li>
+                <li> <Link to="/useState1">UseState-1</Link></li>
+                <li> <Link to="/useState2">UseState-2</Link></li>
                 <li> <Link to="/useMemory">UseMemory</Link></li>
                 <li> <Link to="/useCallback">UseCallback</Link></li>
                 <li> <Link to="/useRef">UseRef</Link></li>
@@ -85,7 +91,8 @@ import Dashboard from '../../dummy-components/Dashboard.jsx';
                     <Route path="new" element={<NewBook/>} />
                 </Route>
 
-                <Route path="/useState" element={<Demo_UseState/>} />
+                <Route path="/useState1" element={<Demo1_UseState/>} />
+                <Route path="/useState2" element={<Demo2_UseState/>} />
                
                 <Route path="/useMemory/*" element={<UseMemoryRoutes />} />
                 <Route path="/useCallback/*" element={<UseCallbackRoutes />} />

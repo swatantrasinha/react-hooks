@@ -16,17 +16,49 @@ const Demo_UseMemo_ExploreFurther = () => {
     // const doubleNumber= slowFunction(number);
     const doubleNumber= useMemo(() => slowFunction(number), [number])
 
-   
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    // const themeStyles= {   // uncomment to see referencial equality problem
-    //     backgroundColor: dark ? 'black' : 'white',
-    //     color: dark ? 'white': 'black' 
-    // }; 
+    /*
+     * Referential equality demo for themeStyles.
+     * Keep ONLY ONE option active at a time (comment out the other two).
+     * Watch the console while typing in the textbox and while clicking "Change Theme".
+     */
 
-    const themeStyles= useMemo(() =>  (  // solution for above problem
+    /* ---------- Option A: PROBLEM ----------
+     * themeStyles is a new object on every render, so the effect runs on every render,
+     * even when only the textbox value changes.
+     *
+    const themeStyles= {
+        backgroundColor: dark ? 'black' : 'white',
+        color: dark ? 'white': 'black' 
+    };
+
+    useEffect(() => {
+      console.log('useEffect for themeStyles ');
+    }, [themeStyles])
+    */
+
+    /* ---------- Option B: depend on a primitive instead of the object ----------
+     * themeStyles.color is a string, and strings are compared by value.
+     * The effect runs only when the color really changes (on theme toggle).
+     * themeStyles itself is still a new object on every render.
+     *
+    const themeStyles= {
+        backgroundColor: dark ? 'black' : 'white',
+        color: dark ? 'white': 'black' 
+    };
+
+    useEffect(() => {
+      console.log('useEffect for themeStyles ');
+    }, [themeStyles.color])
+    */
+
+    /* ---------- Option C: memoize the object with useMemo (active) ----------
+     * themeStyles keeps the same reference until "dark" changes,
+     * so it is safe to use the whole object as a dependency.
+     */
+    const themeStyles= useMemo(() => (
       {
-      backgroundColor: dark ? 'black' : 'white',
-      color: dark ? 'white': 'black' 
+        backgroundColor: dark ? 'black' : 'white',
+        color: dark ? 'white': 'black' 
       }
     ), [dark])
 
@@ -36,17 +68,16 @@ const Demo_UseMemo_ExploreFurther = () => {
     
 
   return (
-    <>
+    <div className='container'>
         <h1>Demo_UseMemo Explore Further-  Referencial Equality</h1>
         <div>
             <input type="number" value={number} onChange={e => setNumber(parseInt(e.target.value))} /> 
             <button onClick={() => setDark(prevDark => !prevDark)}> Change Theme </button>
             <div style={themeStyles}> {doubleNumber}</div>
         </div>
-    </>
+    </div>
     
   )
 }
 
 export default Demo_UseMemo_ExploreFurther;
-
