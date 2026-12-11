@@ -19,6 +19,7 @@ import UseRefRoutes from '../header/UseRefRoutes.jsx';
 import UseReducerRoutes from '../header/UseReducerRoutes.jsx';
 import Team from '../../dummy-components/Team.jsx';
 import Dashboard from '../../dummy-components/Dashboard.jsx';
+import PasswordGenerator from '../../7_useEffect_useRef_useCallback /PasswordGenerator.jsx';
 
  const Layout = () => {
     const element= useRoutes([
@@ -50,6 +51,10 @@ import Dashboard from '../../dummy-components/Dashboard.jsx';
           path: '/customHook',
           element: <Demo_Need_For_CustomHook />
         },
+         {
+          path: '/combinedHooks',
+          element: <PasswordGenerator />
+        },
         {
           path: '*',
           element: <h1>Page Not Found</h1>
@@ -71,6 +76,7 @@ import Dashboard from '../../dummy-components/Dashboard.jsx';
                 <li> <Link to="/useRef">UseRef</Link></li>
                 <li> <Link to="/useReducer">UseReducer</Link></li>
                 <li> <Link to="/customHook">Custom Hook</Link></li>
+                <li> <Link to="/combinedHooks">Password Generator- Combined Hooks</Link></li>
               </ul>
             </nav>
 
@@ -101,6 +107,8 @@ import Dashboard from '../../dummy-components/Dashboard.jsx';
                 <Route path="/useReducer/*" element={<UseReducerRoutes />} />
 
                 <Route path="/customHook/*" element={<CustomHookRoutes />} />
+
+                 <Route path="/combinedHooks/*" element={<PasswordGenerator />} />
                
                 <Route path="/about" element={<About/>} />
                 <Route path="*" element={<NotFound />} />
